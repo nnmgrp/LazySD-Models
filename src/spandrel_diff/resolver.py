@@ -93,6 +93,93 @@ def _load_local_card(root_dir: Path) -> ModelCard | None:
     return parse_card_dict(data, source_path=local_card)
 
 
+def _prefer_local_declared(
+    root_dir: Path, declared_names: Iterable[str]
+) -> Path | None:
+    """Return the first declared filename that exists directly in ``root_dir``."""
+
+    for raw in declared_names:
+        text = str(raw or "").strip()
+        if not text:
+            continue
+        rel = Path(text)
+        for candidate in (root_dir / rel, root_dir / rel.name):
+            if candidate.is_file():
+                return candidate
+    return None
+
+
+def _apply_card_local_preferences(
+    root_dir: Path,
+    primary_path: Path,
+    components: ComponentFiles,
+    card: ModelCard | None,
+    *,
+    is_directory_layout: bool,
+    vae_override: str | Path | None,
+    clip_l_override: str | Path | None,
+    t5_or_llm_override: str | Path | None,
+    mmproj_override: str | Path | None,
+) -> tuple[Path, ComponentFiles]:
+    """Prefer files explicitly declared in the matched card when variants coexist."""
+
+    if card is None or not is_directory_layout or not root_dir.is_dir():
+        return primary_path, components
+
+    args = card.engine_args
+    dm_candidates: list[str] = []
+    if args.get("diffusion_model"):
+        dm_candidates.append(str(args["diffusion_model"]))
+    for tr in card.transformers:
+        if tr.get("path"):
+            dm_candidates.append(str(tr["path"]))
+    preferred_primary = _prefer_local_declared(root_dir, dm_candidates)
+    if preferred_primary is not None:
+        primary_path = preferred_primary
+
+    vae = components.vae
+    if vae_override is None:
+        pref_vae = _prefer_local_declared(
+            root_dir, (args.get("vae", ""), args.get("vae_file", ""))
+        )
+        if pref_vae is not None:
+            vae = pref_vae
+
+    clip_l = components.clip_l
+    if clip_l_override is None:
+        pref_clip = _prefer_local_declared(root_dir, (args.get("clip_l", ""),))
+        if pref_clip is not None:
+            clip_l = pref_clip
+
+    t5_or_llm = components.t5_or_llm
+    if t5_or_llm_override is None:
+        llm_candidates = [
+            args.get("llm", ""),
+            args.get("llm_file", ""),
+            args.get("t5xxl", ""),
+            args.get("t5", ""),
+        ]
+        for te in card.text_encoders:
+            if te.get("path"):
+                llm_candidates.append(str(te["path"]))
+        pref_llm = _prefer_local_declared(root_dir, llm_candidates)
+        if pref_llm is not None:
+            t5_or_llm = pref_llm
+
+    mmproj = components.mmproj
+    if mmproj_override is None:
+        pref_mmproj = _prefer_local_declared(
+            root_dir, (args.get("llm_vision", ""), args.get("mmproj", ""))
+        )
+        if pref_mmproj is not None:
+            mmproj = pref_mmproj
+
+    return (
+        primary_path,
+        ComponentFiles(vae=vae, clip_l=clip_l, t5_or_llm=t5_or_llm, mmproj=mmproj),
+    )
+
+
 def _resolve_missing_and_shared(
     components: ComponentFiles,
     card: ModelCard | None,
@@ -254,6 +341,17 @@ def resolve_model(
             else sniff.components.mmproj
         ),
     )
+    primary_path, base_components = _apply_card_local_preferences(
+        sniff.root_dir,
+        sniff.primary_path,
+        base_components,
+        card,
+        is_directory_layout=(sniff.layout == ModelLayout.SPLIT_DIRECTORY),
+        vae_override=vae_override,
+        clip_l_override=clip_l_override,
+        t5_or_llm_override=t5_or_llm_override,
+        mmproj_override=mmproj_override,
+    )
 
     shared = default_shared_directories(shared_dirs)
     resolved_components, missing = _resolve_missing_and_shared(
@@ -282,7 +380,7 @@ def resolve_model(
     return ResolvedDiffusionModel(
         layout=sniff.layout,
         engine=engine,
-        primary_path=sniff.primary_path,
+        primary_path=primary_path,
         root_dir=sniff.root_dir,
         name=sniff.name or sniff.root_dir.name,
         architecture=architecture,

@@ -158,3 +158,34 @@ def test_resolve_reports_missing_components_with_repo_hints(tmp_path: Path) -> N
     assert roles == {"vae", "llm", "mmproj"}
     mmproj_hint = next(m for m in resolved.missing_components if m.role == "mmproj")
     assert "Qwen3-VL-8B-Instruct-GGUF" in mmproj_hint.repo_id
+
+
+def test_resolve_prefers_card_declared_files_when_multiple_variants_exist(
+    tmp_path: Path,
+) -> None:
+    model_dir = tmp_path / "Qwen-Image-2.1-GGUF"
+    model_dir.mkdir()
+    # Larger legacy/alternate GGUF alongside the card-declared Unsloth file.
+    alt = _write_gguf(
+        model_dir / "Qwen-Image-2.1-Q4.gguf",
+        architecture="qwen_image",
+    )
+    alt.write_bytes(alt.read_bytes() + b"\x00" * 4096)
+    declared = _write_gguf(
+        model_dir / "qwen-image-2.1-Q4_K_M.gguf",
+        architecture="qwen_image",
+    )
+    _write_gguf(
+        model_dir / "Qwen3-VL-8B-Instruct-Q4_K_M.gguf",
+        architecture="qwen3vl",
+    )
+    declared_llm = _write_gguf(
+        model_dir / "Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf",
+        architecture="qwen3vl",
+    )
+
+    resolved = resolve_model(model_dir)
+    assert resolved.card is not None
+    assert resolved.card.id == "qwen_image_2_1_gguf"
+    assert resolved.primary_path == declared
+    assert resolved.components.t5_or_llm == declared_llm
