@@ -1,0 +1,76 @@
+{
+  "id": "qwen_image_2_1_sr_gguf",
+  "name": "Qwen-Image-2.1-SR (DetailScale-SR / SD.CPP GGUF + LoRA)",
+  "family": "qwen",
+  "target_architecture": "qwen_image_2_1",
+  "gguf_architectures": [
+    "qwen_image_2_1"
+  ],
+  "pipeline": "super_resolution",
+  "input_mode": "ref_images",
+  "supports_mask": false,
+  "engine": "sd_cpp",
+  "engine_version": "sd_cpp",
+  "description": "Real-world image super-resolution built on Qwen-Image-2.1 GGUF + Qwen3-VL-8B + MMProj vision projector + DiffSynth-Studio/Qwen-Image-2.1-SR sr_lora.safetensors via stable-diffusion.cpp C API v2 (ref_images).",
+  "upstream": {
+    "model": "DiffSynth-Studio/Qwen-Image-2.1-SR",
+    "license": "Qwen Research License",
+    "commercial_use": false
+  },
+  "sources": {
+    "primary": {
+      "type": "huggingface",
+      "repo_id": "unsloth/Qwen-Image-2.1-GGUF"
+    },
+    "lora": {
+      "type": "modelscope",
+      "repo_id": "DiffSynth-Studio/Qwen-Image-2.1-SR",
+      "file_path": "sr_lora.safetensors"
+    }
+  },
+  "engine_args": {
+    "diffusion_model": "qwen-image-2.1-Q4_K_M.gguf",
+    "llm": "Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf",
+    "llm_repo": "unsloth/Qwen3-VL-8B-Instruct-GGUF",
+    "llm_vision": "mmproj-F16.gguf",
+    "llm_vision_repo": "unsloth/Qwen3-VL-8B-Instruct-GGUF",
+    "vae": "qwen_image_2.1_vae_bf16.safetensors",
+    "vae_repo": "Comfy-Org/Qwen-Image-2.1",
+    "vae_remote": "vae/qwen_image_2.1_vae_bf16.safetensors"
+  },
+  "recommended_loras": [
+    {
+      "id": "detailscale_sr_lora",
+      "name": "Qwen-Image-2.1-SR LoRA (DiffSynth-Studio)",
+      "file": "sr_lora.safetensors",
+      "strength": 1.0,
+      "source": {
+        "type": "modelscope",
+        "repo_id": "DiffSynth-Studio/Qwen-Image-2.1-SR",
+        "file_path": "sr_lora.safetensors"
+      }
+    }
+  ],
+  "requirements": {
+    "vram_min_gb": 8,
+    "vram_recommended_gb": 12,
+    "gpu_min_sm": 75,
+    "default_vram_mode": "auto"
+  },
+  "scheduler_presets": {
+    "default": {
+      "sampler": "euler",
+      "steps": 20,
+      "cfg": 3.0
+    }
+  },
+  "tags": [
+    "sr",
+    "super_resolution",
+    "qwen",
+    "qwen_image_2_1",
+    "gguf",
+    "lora"
+  ],
+  "license": "Qwen Research License"
+}

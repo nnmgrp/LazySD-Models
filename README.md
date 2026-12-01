@@ -94,3 +94,19 @@ LazySD-UI и сторонние интеграции могут получать
 ```
 https://raw.githubusercontent.com/nnmgrp/LazySD-Models/main/index.json
 ```
+
+---
+
+## 🧩 Python-пакет `spandrel_diff` (общий резолвер для LazySD-UI и chaiNNer-C-Addons)
+
+Репозиторий одновременно является zero-dependency Python-пакетом **`spandrel_diff`** (`src/spandrel_diff/`):
+- **Header-only GGUF v2/v3 probe** (`read_gguf_header`) — читает `general.architecture` и `general.name` без загрузки весов.
+- **Smart Folder Sniffer** (`sniff_path` / `resolve_model`) — распознаёт Diffusers-бандлы, split-GGUF папки, шарды, кванты, автоматически поднимается из подпапок (`transformer/`, `unet/`, `vae/` → корень модели), пропускает `*lora*` и ищет недостающие энкодеры/VAE в общих папках (`SPANDREL_DIFF_SHARED_DIRS` / `CHAINNER_SDCPP_SHARED_DIR`).
+- **Model Card Registry** (`load_registry`) — сопоставляет локальную папку с карточками `models/*.json` или локальной `model_card.json`, отдаёт рекомендуемые `steps`, `cfg`, `sampler`, `input_mode` (`ref_images` / `init_image` / `prompt_free`) и подсказки по недостающим файлам.
+
+```python
+from spandrel_diff import resolve_model
+
+model = resolve_model(r"D:\Models\Qwen-Image-2.1-SR", shared_dirs=[r"D:\Models\Shared"])
+print(model.architecture, model.engine, model.components, model.defaults, model.missing_components)
+```

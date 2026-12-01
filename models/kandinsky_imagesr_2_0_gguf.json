@@ -1,0 +1,65 @@
+{
+  "id": "kandinsky_imagesr_2_0_gguf",
+  "name": "Kandinsky ImageSR 2.0 (GGUF Q8 / PyTorch)",
+  "family": "kandinsky",
+  "target_architecture": "kandinsky_imagesr_2_0",
+  "gguf_architectures": [
+    "kandinsky-imagesr",
+    "kandinsky-imagesr2",
+    "kandinsky"
+  ],
+  "pipeline": "super_resolution",
+  "input_mode": "prompt_free",
+  "engine": "kandinsky_pytorch",
+  "engine_version": "pytorch",
+  "description": "Kandinsky ImageSR 2.0 4B single-step prompt-free super-resolution DiT (1x / 2x / 4x) in a Diffusers-style GGUF Q8_0 bundle. Requires kandinsky-image-sr[gguf] and BF16-capable CUDA GPU (Ampere+).",
+  "upstream": {
+    "model": "kandinskylab/Kandinsky-ImageSR-2.0-GGUF",
+    "license": "Apache-2.0",
+    "commercial_use": true
+  },
+  "sources": {
+    "primary": {
+      "type": "huggingface",
+      "repo_id": "kandinskylab/Kandinsky-ImageSR-2.0-GGUF"
+    }
+  },
+  "engine_args": {
+    "layout": "diffusers_bundle",
+    "vae": "vae/diffusion_pytorch_model.safetensors"
+  },
+  "transformers": [
+    {
+      "id": "x1_q8_0",
+      "path": "Kandinsky-ImageSR-2.0-x1-Q8_0.gguf",
+      "tier": "universal",
+      "backend": "kandinsky_pytorch",
+      "steps": 1,
+      "size_gb": 4.24,
+      "recommended": true,
+      "note": "Official Q8_0 bundle weight (~4.24 GB)"
+    }
+  ],
+  "requirements": {
+    "vram_min_gb": 8,
+    "vram_recommended_gb": 12,
+    "gpu_min_sm": 80,
+    "default_vram_mode": "auto"
+  },
+  "scheduler_presets": {
+    "default": {
+      "steps": 1,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "creativity": 4
+    }
+  },
+  "tags": [
+    "sr",
+    "super_resolution",
+    "kandinsky",
+    "gguf",
+    "prompt_free"
+  ],
+  "license": "Apache-2.0"
+}

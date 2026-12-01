@@ -1,0 +1,51 @@
+{
+  "id": "seedvr2_gguf",
+  "name": "SeedVR2 (GGUF / SD.CPP)",
+  "family": "seedvr2",
+  "target_architecture": "seedvr2",
+  "gguf_architectures": [
+    "seedvr2"
+  ],
+  "pipeline": "super_resolution",
+  "input_mode": "init_image",
+  "engine": "sd_cpp",
+  "engine_version": "sd_cpp",
+  "description": "One-step diffusion image/video restoration model SeedVR2 running via stable-diffusion.cpp GGUF.",
+  "upstream": {
+    "model": "ByteDance-Seed/SeedVR2",
+    "license": "Apache-2.0",
+    "commercial_use": true
+  },
+  "sources": {
+    "primary": {
+      "type": "huggingface",
+      "repo_id": "cmeka/SeedVR2-GGUF"
+    }
+  },
+  "engine_args": {
+    "diffusion_model": "seedvr2_ema_3b-Q4_K_M.gguf",
+    "vae": "ema_vae_fp16.safetensors"
+  },
+  "requirements": {
+    "vram_min_gb": 8,
+    "vram_recommended_gb": 12,
+    "gpu_min_sm": 75,
+    "default_vram_mode": "auto"
+  },
+  "scheduler_presets": {
+    "default": {
+      "sampler": "euler",
+      "steps": 1,
+      "cfg": 1.0,
+      "denoise_strength": 1.0
+    }
+  },
+  "tags": [
+    "sr",
+    "super_resolution",
+    "seedvr2",
+    "gguf",
+    "one_step"
+  ],
+  "license": "Apache-2.0"
+}

@@ -2,6 +2,7 @@
   "id": "flux_3_image_klein_gguf",
   "name": "FLUX 3 Image Klein (GGUF)",
   "family": "flux",
+  "target_architecture": "flux_3_image_klein",
   "pipeline": "text_to_image",
   "supports_mask": true,
   "engine": "sd_cpp",

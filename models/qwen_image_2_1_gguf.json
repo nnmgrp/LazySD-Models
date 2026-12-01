@@ -21,10 +21,13 @@
   "engine_args": {
     "diffusion_model": "qwen-image-2.1-Q4_K_M.gguf",
     "llm": "Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf",
+    "llm_vision": "mmproj-F16.gguf",
+    "llm_vision_repo": "unsloth/Qwen3-VL-8B-Instruct-GGUF",
     "vae": "qwen_image_2.1_vae_bf16.safetensors",
     "vae_repo": "Comfy-Org/Qwen-Image-2.1",
     "vae_remote": "vae/qwen_image_2.1_vae_bf16.safetensors"
   },
+  "input_mode": "ref_images",
   "text_encoders": [
     {
       "id": "ud_q4_k_xl",

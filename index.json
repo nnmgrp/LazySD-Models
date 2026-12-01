@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-02T13:19:59Z",
-  "count": 23,
+  "generated_at": "2026-12-01T10:09:25Z",
+  "count": 26,
   "models": [
     {
       "id": "flux_schnell_gguf",
@@ -220,6 +220,28 @@
       "card_file": "ideogram_4.json"
     },
     {
+      "id": "kandinsky_imagesr_2_0_gguf",
+      "name": "Kandinsky ImageSR 2.0 (GGUF Q8 / PyTorch)",
+      "family": "kandinsky",
+      "target_architecture": "kandinsky_imagesr_2_0",
+      "pipeline": "super_resolution",
+      "engine": "kandinsky_pytorch",
+      "engine_version": "pytorch",
+      "description": "Kandinsky ImageSR 2.0 4B single-step prompt-free super-resolution DiT (1x / 2x / 4x) in a Diffusers-style GGUF Q8_0 bundle. Requires kandinsky-image-sr[gguf] and BF16-capable CUDA GPU (Ampere+).",
+      "vram_min_gb": 8,
+      "vram_recommended_gb": 12,
+      "tags": [
+        "sr",
+        "super_resolution",
+        "kandinsky",
+        "gguf",
+        "prompt_free"
+      ],
+      "license": "Apache-2.0",
+      "verified": true,
+      "card_file": "kandinsky_imagesr_2_0_gguf.json"
+    },
+    {
       "id": "moss_image_sft_gguf",
       "name": "MOSS-Image SFT (GGUF)",
       "family": "moss-image",
@@ -342,6 +364,29 @@
       "card_file": "qwen_image_2_1_gguf.json"
     },
     {
+      "id": "qwen_image_2_1_sr_gguf",
+      "name": "Qwen-Image-2.1-SR (DetailScale-SR / SD.CPP GGUF + LoRA)",
+      "family": "qwen",
+      "target_architecture": "qwen_image_2_1",
+      "pipeline": "super_resolution",
+      "engine": "sd_cpp",
+      "engine_version": "sd_cpp",
+      "description": "Real-world image super-resolution built on Qwen-Image-2.1 GGUF + Qwen3-VL-8B + MMProj vision projector + DiffSynth-Studio/Qwen-Image-2.1-SR sr_lora.safetensors via stable-diffusion.cpp C API v2 (ref_images).",
+      "vram_min_gb": 8,
+      "vram_recommended_gb": 12,
+      "tags": [
+        "sr",
+        "super_resolution",
+        "qwen",
+        "qwen_image_2_1",
+        "gguf",
+        "lora"
+      ],
+      "license": "Qwen Research License",
+      "verified": true,
+      "card_file": "qwen_image_2_1_sr_gguf.json"
+    },
+    {
       "id": "qwen_image_2_1_turbo_sdnq",
       "name": "Qwen-Image-2.1 Turbo (SDNQ INT8)",
       "family": "qwen",
@@ -372,6 +417,28 @@
       "license": "",
       "verified": true,
       "card_file": "sdxl_turbo_gguf.json"
+    },
+    {
+      "id": "seedvr2_gguf",
+      "name": "SeedVR2 (GGUF / SD.CPP)",
+      "family": "seedvr2",
+      "target_architecture": "seedvr2",
+      "pipeline": "super_resolution",
+      "engine": "sd_cpp",
+      "engine_version": "sd_cpp",
+      "description": "One-step diffusion image/video restoration model SeedVR2 running via stable-diffusion.cpp GGUF.",
+      "vram_min_gb": 8,
+      "vram_recommended_gb": 12,
+      "tags": [
+        "sr",
+        "super_resolution",
+        "seedvr2",
+        "gguf",
+        "one_step"
+      ],
+      "license": "Apache-2.0",
+      "verified": true,
+      "card_file": "seedvr2_gguf.json"
     },
     {
       "id": "z_image_turbo_orbitquant",

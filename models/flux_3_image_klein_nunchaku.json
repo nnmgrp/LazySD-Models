@@ -2,6 +2,7 @@
   "id": "flux_3_image_klein_nunchaku",
   "name": "Flux.3 Image Klein (Nunchaku SVDQ)",
   "family": "flux3",
+  "target_architecture": "flux_3_image_klein",
   "pipeline": "text_to_image",
   "engine": "nunchaku",
   "engine_version": "nunchaku",
